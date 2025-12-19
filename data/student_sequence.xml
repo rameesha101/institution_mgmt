@@ -1,0 +1,8 @@
+<odoo>
+    <record id="seq_institution_student" model="ir.sequence">
+        <field name="name">Institution Student</field>
+        <field name="code">institution.student</field>
+        <field name="prefix">STU</field>
+        <field name="padding">5</field>
+    </record>
+</odoo>

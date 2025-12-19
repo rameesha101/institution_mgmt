@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_institution_category,institution.category,model_institution_category,,1,1,1,1
+access_institution_teacher,institution.teacher,model_institution_teacher,,1,1,1,1
+access_institution_course,institution.course,model_institution_course,,1,1,1,1
+access_institution_batch,institution.batch,model_institution_batch,,1,1,1,1
+access_institution_student,institution.student,model_institution_student,,1,1,1,1
+access_institution_fee,institution.fee,model_institution_fee,,1,1,1,1
+access_institution_attendance,institution.attendance,model_institution_attendance,,1,1,1,1
+access_institution_attendance_line,institution.attendance.line,model_institution_attendance_line,,1,1,1,1

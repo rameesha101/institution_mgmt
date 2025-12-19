@@ -1,0 +1,7 @@
+<odoo>
+    <menuitem id="menu_institution_root" name="Institution"/>
+
+    <menuitem id="menu_institution_master" name="Master" parent="menu_institution_root"/>
+    <menuitem id="menu_institution_ops" name="Operations" parent="menu_institution_root"/>
+    <menuitem id="menu_institution_reports" name="Reports" parent="menu_institution_root"/>
+</odoo>

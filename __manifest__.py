@@ -1,0 +1,20 @@
+{
+    "name": "Institution Management",
+    "version": "1.0",
+    "category": "Education",
+    "depends": ["base"],
+    "data": [
+        "security/ir.model.access.csv",
+        "data/student_sequence.xml",
+        "views/menu.xml",
+        "views/student_views.xml",
+        "views/course_views.xml",
+        "views/teacher_views.xml",
+        "views/batch_views.xml",
+        "views/category_views.xml",
+        "views/fees_views.xml",
+        "views/attendance_views.xml",
+    ],
+    "installable": True,
+    "application": True,
+}

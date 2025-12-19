@@ -1,0 +1,109 @@
+<odoo>
+    <record id="view_institution_student_tree" model="ir.ui.view">
+        <field name="name">institution.student.tree</field>
+        <field name="model">institution.student</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="student_number"/>
+                <field name="name"/>
+                <field name="age"/>
+                <field name="course_id"/>
+                <field name="batch_id"/>
+                <field name="fee_paid"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_institution_student_form" model="ir.ui.view">
+        <field name="name">institution.student.form</field>
+        <field name="model">institution.student</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="student_number" readonly="1"/>
+                        <field name="name"/>
+                        <field name="dob"/>
+                        <field name="age" readonly="1"/>
+                    </group>
+
+                    <group string="Guardian">
+                        <field name="guardian_name"/>
+                        <field name="guardian_phone"/>
+                    </group>
+
+                    <group string="Academic">
+                        <field name="course_id"/>
+                        <field name="batch_id"/>
+                        <field name="fee_paid" readonly="1"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Fees">
+                            <field name="fee_ids">
+                                <list editable="bottom">
+                                    <field name="date"/>
+                                    <field name="amount"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    
+    <record id="view_institution_student_pivot" model="ir.ui.view">
+        <field name="name">institution.student.pivot</field>
+        <field name="model">institution.student</field>
+        <field name="arch" type="xml">
+            <pivot string="Students Summary">
+                <field name="course_id" type="row"/>
+                <field name="batch_id" type="col"/>
+                <!-- Do NOT add age as a measure (otherwise it will sum). -->
+            </pivot>
+        </field>
+    </record>
+
+    
+    <!-- ACTION: STUDENTS (LIST + FORM) -->
+    <record id="action_institution_student" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">institution.student</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_institution_student"
+              name="Students"
+              parent="menu_institution_master"
+              action="action_institution_student"/>
+
+    <!-- ACTION: STUDENTS BY COURSE (GROUPED LIST) -->
+    <record id="action_students_by_course" model="ir.actions.act_window">
+        <field name="name">Students by Course</field>
+        <field name="res_model">institution.student</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'group_by': 'course_id'}</field>
+    </record>
+
+    <menuitem id="menu_students_by_course"
+              name="Students by Course"
+              parent="menu_institution_reports"
+              action="action_students_by_course"/>
+
+    <!--  ACTION: STUDENTS SUMMARY (PIVOT)  -->
+    <record id="action_institution_student_pivot" model="ir.actions.act_window">
+        <field name="name">Students Summary</field>
+        <field name="res_model">institution.student</field>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="view_institution_student_pivot"/>
+    </record>
+
+    <menuitem id="menu_students_summary"
+              name="Students Summary"
+              parent="menu_institution_reports"
+              action="action_institution_student_pivot"/>
+
+</odoo>
